@@ -1,0 +1,126 @@
+<!--
+  ============================================================
+  FIDARMAHOON · OPTIMIZED <head> PATTERN
+  ============================================================
+  
+  Copy this pattern into every HTML page's <head>. Each
+  section is annotated with its purpose. Customize the
+  title, description, and og:image per page.
+-->
+
+
+<!-- ─── 01 · CHARSET (must be first) ────────────────── -->
+<meta charset="UTF-8" />
+
+
+<!-- ─── 02 · VIEWPORT ────────────────────────────────── -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+<!-- ─── 03 · THEME COLOR (controls browser chrome) ─── -->
+<meta name="theme-color" content="#F5F2EC" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)" />
+
+
+<!-- ─── 04 · TITLE & DESCRIPTION ───────────────────── -->
+<title>FidarMahoon — استودیو طراحی فضایی · تهران</title>
+<meta
+  name="description"
+  content="استودیو فیدارماهون — طراحی فضاهای تجاری، پاویون‌های برند، و مشاورهٔ فضایی. تهران، از ۲۰۱۸."
+/>
+
+
+<!-- ─── 05 · KEYWORDS (low priority but include) ──── -->
+<meta name="keywords" content="طراحی فضا, retail design, spatial design, brand pavilion, Tehran, Iran" />
+
+
+<!-- ─── 06 · OPEN GRAPH (social sharing) ─────────── -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="FidarMahoon — Spatial Design Studio" />
+<meta property="og:description" content="Designing brand environments with the silence of architecture." />
+<meta property="og:image" content="https://fidarmahoon.com/images/og-cover.jpg" />
+<meta property="og:url" content="https://fidarmahoon.com/" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:locale:alternate" content="en_GB" />
+
+
+<!-- ─── 07 · TWITTER CARD ──────────────────────────── -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="FidarMahoon" />
+<meta name="twitter:description" content="Spatial design studio. Tehran." />
+<meta name="twitter:image" content="https://fidarmahoon.com/images/og-cover.jpg" />
+
+
+<!-- ─── 08 · LANGUAGE ALTERNATES (hreflang) ────────── -->
+<link rel="alternate" hreflang="fa" href="https://fidarmahoon.com/" />
+<link rel="alternate" hreflang="en" href="https://fidarmahoon.com/en/" />
+<link rel="alternate" hreflang="x-default" href="https://fidarmahoon.com/" />
+
+
+<!-- ─── 09 · FAVICON SUITE ─────────────────────────── -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+
+
+<!-- ─── 10 · CANONICAL URL ────────────────────────── -->
+<link rel="canonical" href="https://fidarmahoon.com/" />
+
+
+<!-- ─── 11 · DNS PREFETCH & PRECONNECT ─────────────
+     Tell the browser early about third-party origins
+     it will need. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+
+<!-- ─── 12 · CRITICAL FONT PRELOAD ─────────────────
+     For production: preload only the fonts used
+     above the fold. -->
+<!--
+<link rel="preload" as="font" type="font/woff2" 
+      href="/fonts/estedad/Estedad-Regular.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" 
+      href="/fonts/inter/Inter-Regular.woff2" crossorigin />
+-->
+
+
+<!-- ─── 13 · HERO IMAGE PRELOAD (page-specific) ──────
+     Preload the LCP image (Largest Contentful Paint).
+     This is the single biggest perf win for hero-heavy pages. -->
+<link
+  rel="preload"
+  as="image"
+  href="/images/projects/karim-cover-md.webp"
+  type="image/webp"
+  imagesrcset="/images/projects/karim-cover-sm.webp 640w, /images/projects/karim-cover-md.webp 1280w, /images/projects/karim-cover-lg.webp 1920w"
+  imagesizes="(max-width: 767px) 100vw, 60vw"
+/>
+
+
+<!-- ─── 14 · STRUCTURED DATA (Schema.org) ─────────────
+     Helps search engines understand the site. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "FidarMahoon",
+  "alternateName": "فیدارماهون",
+  "url": "https://fidarmahoon.com",
+  "logo": "https://fidarmahoon.com/images/logo.svg",
+  "description": "Spatial design studio. Retail environments, brand pavilions, spatial consulting. Tehran.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Tehran",
+    "addressCountry": "IR"
+  },
+  "sameAs": [
+    "https://instagram.com/fidarmahoon",
+    "https://linkedin.com/company/fidarmahoon"
+  ]
+}
+</script>
+
+
+<!-- ─── 15 · MAIN SCRIPT (defer-loaded by Vite) ───── -->
+<script type="module" src="/src/scripts/main.js"></script>

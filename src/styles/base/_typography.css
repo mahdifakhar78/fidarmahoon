@@ -1,0 +1,147 @@
+/* ============================================================
+   FIDARMAHOON · TYPOGRAPHY
+   Bilingual type system · Farsi-primary
+   Fonts loaded in _fonts.css (self-hosted in production)
+   For development without local fonts, see _typography-dev.css
+   ============================================================ */
+
+/* ─── BODY DEFAULTS ───────────────────────────────────── */
+
+html {
+  font-family: 'Estedad', 'Estedad Fallback', 'Tahoma', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+html[lang='fa'] body,
+html[dir='rtl'] body {
+  font-family: 'Estedad', 'Estedad Fallback', 'Tahoma', system-ui, sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+html[lang='en'] body,
+html[dir='ltr'] body {
+  font-family: 'Inter', 'Inter Fallback', 'Arial', system-ui, sans-serif;
+  direction: ltr;
+  text-align: left;
+}
+
+body {
+  font-size: var(--t-body);
+  background-color: var(--paper);
+  color: var(--ink);
+  transition: background-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out);
+}
+
+/* ─── TYPOGRAPHY UTILITIES ────────────────────────────── */
+
+.t-display-xl {
+  font-size: var(--t-display-xl);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.t-display-l {
+  font-size: var(--t-display-l);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.t-display-m {
+  font-size: var(--t-display-m);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.t-heading-l {
+  font-size: var(--t-heading-l);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.t-heading-m {
+  font-size: var(--t-heading-m);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.t-body-l {
+  font-size: var(--t-body-l);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.t-body {
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.t-caption {
+  font-size: var(--t-caption);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+}
+
+.t-meta {
+  font-size: var(--t-meta);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.t-numeral {
+  font-family: var(--font-mono);
+  font-size: var(--t-numeral);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* ─── SERIF ITALIC TREATMENT ─────────────────────────── */
+
+.t-serif {
+  font-family: 'Cormorant Garamond', 'PP Editorial New', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* ─── BILINGUAL LINE-HEIGHT RULES ───────────────────── */
+
+[lang='fa'] .t-body,
+[dir='rtl'] .t-body {
+  line-height: 1.9;
+}
+
+[lang='fa'] .t-body-l,
+[dir='rtl'] .t-body-l {
+  line-height: 1.85;
+}
+
+[lang='fa'] .t-caption,
+[dir='rtl'] .t-caption {
+  line-height: 1.7;
+}
+
+/* ─── ZERO TRACKING FOR FARSI ──────────────────────── */
+
+[lang='fa'],
+[dir='rtl'] {
+  letter-spacing: 0;
+}
+
+[lang='fa'] .t-meta,
+[dir='rtl'] .t-meta {
+  letter-spacing: 0.16em;
+  text-transform: none;
+}

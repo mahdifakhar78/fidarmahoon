@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline · فیدارماهون</title>
+    <style>
+      :root {
+        --paper: #F5F2EC;
+        --ink: #1A1A18;
+        --ink-soft: #3D3B36;
+        --ink-mute: #6E6B65;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Estedad', Tahoma, system-ui, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .offline {
+        max-width: 480px;
+        text-align: center;
+      }
+      .offline__eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        color: var(--ink-mute);
+        margin-bottom: 32px;
+      }
+      .offline__title {
+        font-size: 48px;
+        font-weight: 300;
+        line-height: 1.2;
+        margin-bottom: 16px;
+      }
+      .offline__title-en {
+        font-style: italic;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 22px;
+        color: var(--ink-soft);
+        margin-bottom: 48px;
+      }
+      .offline__retry {
+        display: inline-block;
+        font-size: 14px;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 0.5px solid var(--ink);
+        padding-bottom: 4px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="offline">
+      <div class="offline__eyebrow">— OFFLINE · بدون اتصال</div>
+      <h1 class="offline__title">اتصال اینترنت موجود نیست</h1>
+      <p class="offline__title-en">No internet connection.</p>
+      <a href="/" class="offline__retry" onclick="location.reload(); return false;">
+        تلاش مجدد · Retry
+      </a>
+    </div>
+  </body>
+</html>

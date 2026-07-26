@@ -1,0 +1,191 @@
+/* ============================================================
+   FIDARMAHOON · PROJECT DATA
+   This is the source of truth for all projects.
+   To add a project: append a new object below.
+   ============================================================ */
+
+export const projects = [
+  {
+    id: 'house-of-karim',
+    index: '001',
+    titleFa: 'خانهٔ کریم',
+    titleEn: 'House of Karim',
+    discipline: 'retail',
+    disciplineLabel: { fa: 'فضای تجاری', en: 'Retail Environment' },
+    location: 'Niavaran',
+    city: 'Tehran',
+    year: 2024,
+    area: '320 m²',
+    materials: ['Limed oak', 'Tabriz travertine', 'Brushed brass', 'Tadelakt plaster'],
+    materialsFa: ['چوب بلوط طبیعی', 'تراورتن تبریز', 'برنج صیقلی', 'گچ تدلکت'],
+    coverImage: '/images/projects/karim-cover.jpg',
+    featured: true,
+    layout: 'featured',
+    industry: 'jewellery',
+    excerpt: {
+      fa: 'یک خانه برای یک خاندان طلا. تفسیری معاصر از یک نام قدیمی.',
+      en: 'A house for a dynasty of gold. A contemporary reading of an old name.',
+    },
+  },
+  {
+    id: 'house-of-sara',
+    index: '002',
+    titleFa: 'خانهٔ سارا',
+    titleEn: 'House of Sara',
+    discipline: 'retail',
+    disciplineLabel: { fa: 'فضای تجاری', en: 'Retail Environment' },
+    location: 'Pasdaran',
+    city: 'Tehran',
+    year: 2024,
+    area: '210 m²',
+    materials: ['Smoked oak', 'Carrara marble', 'Patinated bronze'],
+    materialsFa: ['چوب بلوط دودی', 'مرمر کارارا', 'برنز پاتینه'],
+    coverImage: '/images/projects/sara-cover.jpg',
+    layout: 'asymmetric',
+    industry: 'fashion',
+    excerpt: {
+      fa: 'یک سالن نمایش برای برندی که می‌داند بزرگ‌ترین صدا، سکوت است.',
+      en: 'A showroom for a brand that knows the loudest voice is silence.',
+    },
+  },
+  {
+    id: 'dior-pavilion',
+    index: '003',
+    titleFa: 'پاویون دیور',
+    titleEn: 'Dior Pavilion',
+    discipline: 'pavilion',
+    disciplineLabel: { fa: 'پاویون برند', en: 'Brand Pavilion' },
+    location: 'Mashhad',
+    city: 'Mashhad',
+    year: 2023,
+    area: '180 m²',
+    materials: ['Architectural plaster', 'Brushed steel', 'Translucent acrylic'],
+    materialsFa: ['گچ معماری', 'فولاد صیقلی', 'آکریلیک شفاف'],
+    coverImage: '/images/projects/dior-cover.jpg',
+    layout: 'asymmetric',
+    industry: 'fashion',
+    excerpt: {
+      fa: 'حضوری موقت با غنای دائمی.',
+      en: 'A temporary presence with permanent gravity.',
+    },
+  },
+  {
+    id: 'isfahan-gallery',
+    index: '004',
+    titleFa: 'گالری اصفهان',
+    titleEn: 'Isfahan Gallery',
+    discipline: 'retail',
+    disciplineLabel: { fa: 'فضای فرهنگی', en: 'Cultural Space' },
+    location: 'Naqsh-e Jahan',
+    city: 'Isfahan',
+    year: 2024,
+    area: '450 m²',
+    materials: ['Travertine', 'Walnut', 'Cast bronze', 'Hand-troweled plaster'],
+    materialsFa: ['تراورتن', 'گردو', 'برنز ریخته‌گری', 'گچ دستی'],
+    coverImage: '/images/projects/isfahan-cover.jpg',
+    featured: true,
+    layout: 'centered',
+    industry: 'art',
+    excerpt: {
+      fa: 'یک گالری در سایهٔ یک شهر.',
+      en: 'A gallery in the shadow of a city.',
+    },
+  },
+  {
+    id: 'pavilion-019',
+    index: '005',
+    titleFa: 'پاویون ۰۱۹',
+    titleEn: 'Pavilion 019',
+    discipline: 'pavilion',
+    disciplineLabel: { fa: 'پاویون برند', en: 'Brand Pavilion' },
+    location: 'Permanent Fair',
+    city: 'Tehran',
+    year: 2023,
+    area: '95 m²',
+    materials: ['Birch ply', 'Brushed aluminium', 'Diffused light panels'],
+    materialsFa: ['تخته‌چندلایه توس', 'آلومینیوم برس‌خورده', 'پنل‌های نور پراکنده'],
+    coverImage: '/images/projects/pavilion-019-cover.jpg',
+    layout: 'three',
+    industry: 'automotive',
+    excerpt: {
+      fa: 'پاویون به مثابه‌ی معماری موقت.',
+      en: 'Pavilion as temporary architecture.',
+    },
+  },
+  {
+    id: 'pavilion-024',
+    index: '006',
+    titleFa: 'پاویون ۰۲۴',
+    titleEn: 'Pavilion 024',
+    discipline: 'pavilion',
+    disciplineLabel: { fa: 'پاویون برند', en: 'Brand Pavilion' },
+    location: 'Permanent Fair',
+    city: 'Tehran',
+    year: 2023,
+    area: '110 m²',
+    materials: ['Cast concrete', 'Steel mesh', 'Untreated oak'],
+    materialsFa: ['بتن ریخته‌گری', 'مش فولادی', 'بلوط خام'],
+    coverImage: '/images/projects/pavilion-024-cover.jpg',
+    layout: 'three',
+    industry: 'jewellery',
+    excerpt: {
+      fa: 'تضاد میان سنگینی و سبکی.',
+      en: 'Tension between weight and lightness.',
+    },
+  },
+  {
+    id: 'minimal-house',
+    index: '007',
+    titleFa: 'خانهٔ مینیمال',
+    titleEn: 'Minimal House',
+    discipline: 'retail',
+    disciplineLabel: { fa: 'فضای تجاری', en: 'Retail Environment' },
+    location: 'Tajrish',
+    city: 'Tehran',
+    year: 2022,
+    area: '180 m²',
+    materials: ['White oak', 'Concrete', 'Bronze'],
+    materialsFa: ['بلوط سفید', 'بتن', 'برنز'],
+    coverImage: '/images/projects/minimal-cover.jpg',
+    layout: 'three',
+    industry: 'hospitality',
+    excerpt: {
+      fa: 'وقتی هیچ‌چیز اضافه نیست.',
+      en: 'When nothing is extra.',
+    },
+  },
+  {
+    id: 'spatial-consulting-firstsigns',
+    index: '008',
+    titleFa: 'مشاورهٔ راه‌اندازی',
+    titleEn: 'First Signs',
+    discipline: 'consulting',
+    disciplineLabel: { fa: 'مشاوره فضایی', en: 'Spatial Consulting' },
+    location: 'Tabriz',
+    city: 'Tabriz',
+    year: 2022,
+    area: '—',
+    materials: ['—'],
+    materialsFa: ['—'],
+    coverImage: '/images/projects/firstsigns-cover.jpg',
+    layout: 'mirrored',
+    industry: 'fashion',
+    excerpt: {
+      fa: 'آغازی برای یک برند خاموش.',
+      en: 'A beginning for a quiet brand.',
+    },
+  },
+];
+
+/* ─── DERIVED HELPERS ─────────────────────────────────── */
+
+export const totalProjects = projects.length;
+
+export const projectById = (id) => projects.find((p) => p.id === id);
+
+export const projectsByDiscipline = (discipline) =>
+  discipline === 'all' ? projects : projects.filter((p) => p.discipline === discipline);
+
+export const featuredProjects = projects.filter((p) => p.featured);
+
+export const projectYears = [...new Set(projects.map((p) => p.year))].sort((a, b) => b - a);

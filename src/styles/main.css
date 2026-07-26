@@ -1,0 +1,197 @@
+/* ============================================================
+   FIDARMAHOON · MAIN STYLESHEET
+   Cascade order: base → layouts → components → utilities
+   ============================================================ */
+
+/* ─── BASE LAYER ────────────────────────────────────────
+   Tokens, reset, typography fundamentals
+   ──────────────────────────────────────────────────────── */
+@import url('./base/_tokens.css');
+@import url('./base/_reset.css');
+@import url('./base/_typography-dev.css'); /* DEV: swap to _fonts.css for production */
+@import url('./base/_typography.css');
+
+/* ─── LAYOUTS LAYER ─────────────────────────────────────
+   Grid, containers, page-level structure
+   ──────────────────────────────────────────────────────── */
+@import url('./layouts/_grid.css');
+
+/* ─── COMPONENTS LAYER ──────────────────────────────────
+   Reusable visual elements
+   ──────────────────────────────────────────────────────── */
+@import url('./components/_nav.css');
+@import url('./components/_buttons.css');
+@import url('./components/_hero.css');
+@import url('./components/_project.css');
+@import url('./components/_form.css');
+@import url('./components/_footer.css');
+@import url('./components/_motion.css');
+@import url('./components/_homepage.css');
+
+/* ─── UTILITIES LAYER ──────────────────────────────────
+   Helpers, accessibility, debug
+   ──────────────────────────────────────────────────────── */
+@import url('./utilities/_a11y.css');
+@import url('./utilities/_breakpoints.css');
+@import url('./utilities/_refinements.css');
+
+/* ─── PAGE-SPECIFIC OVERRIDES ───────────────────────────
+   Where unavoidable. Most pages compose from components.
+   ──────────────────────────────────────────────────────── */
+
+/* Studio statement (used on home and other pages) */
+.statement {
+  padding-block: var(--sp-8);
+}
+
+.statement__text {
+  font-family: var(--font-fa);
+  font-size: var(--t-display-m);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-block-end: var(--sp-5);
+}
+
+.statement__translation {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin-block-end: var(--sp-3);
+}
+
+.statement__signature {
+  font-family: var(--font-fa);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ink-mute);
+}
+
+/* Section header pattern */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-block-end: var(--sp-6);
+  padding-block-end: var(--sp-3);
+  border-bottom: var(--line-hair) solid var(--line);
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.section-header__left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.section-header__eyebrow {
+  font-family: var(--font-fa);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.section-header__title {
+  font-family: var(--font-fa);
+  font-size: var(--t-heading-l);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.section-header__right {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--ink-soft);
+  text-align: end;
+}
+
+.section-header__right small {
+  display: block;
+  font-family: var(--font-en);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-block-start: var(--sp-1);
+}
+
+/* Disciplines list */
+.discipline {
+  display: grid;
+  grid-template-columns: 1fr 6fr 4fr 1fr;
+  gap: var(--sp-3);
+  padding-block: var(--sp-4);
+  border-bottom: var(--line-hair) solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  align-items: start;
+  transition: background-color var(--dur-hover) var(--ease-out);
+}
+
+.discipline:hover {
+  background: var(--paper-pure);
+}
+
+.discipline__roman {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.discipline__title-fa {
+  font-family: var(--font-fa);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-block-end: var(--sp-1);
+}
+
+.discipline__title-en {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.discipline__description {
+  font-family: var(--font-fa);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.discipline__arrow {
+  font-size: 14px;
+  color: var(--ink-mute);
+  text-align: end;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.discipline:hover .discipline__arrow {
+  transform: translateX(8px);
+}
+
+[dir='rtl'] .discipline:hover .discipline__arrow {
+  transform: translateX(-8px);
+}
+
+@media (max-width: 767px) {
+  .discipline {
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+  }
+  .discipline__arrow {
+    text-align: start;
+    margin-block-start: var(--sp-2);
+  }
+}

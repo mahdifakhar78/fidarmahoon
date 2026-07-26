@@ -1,0 +1,81 @@
+/* ============================================================
+   FIDARMAHOON · REFINEMENT · PAPER GRAIN
+   A near-invisible paper-grain texture on selected surfaces.
+   
+   This is NOT "noise overlay" (a trend convention we banned).
+   This is paper-grain — the texture of physical paper rendered
+   at 3% opacity, used only on the page background.
+   ============================================================ */
+
+/* ─── PAPER GRAIN (subtle, optional) ──────────────────── */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+[data-theme='dark'] body::before {
+  opacity: 0.04;
+}
+
+/* Respect performance on low-end devices */
+@media (max-width: 480px) {
+  body::before {
+    display: none; /* No grain on mobile — perf concern */
+  }
+}
+
+/* ─── REFINED SECTION DIVIDER ──────────────────────────
+   Replace plain <hr> with metadata-bearing dividers
+   ──────────────────────────────────────────────────────── */
+
+.divider--meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  margin-block: var(--sp-6);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--ink-whisper);
+}
+
+.divider--meta::before,
+.divider--meta::after {
+  content: '';
+  flex: 1;
+  height: var(--line-hair);
+  background: var(--line);
+}
+
+/* ─── REFINED EMPTY STATE FOR ARCHIVE ─────────────────── */
+
+.archive-empty {
+  text-align: center;
+  padding-block: var(--sp-7);
+  border: var(--line-hair) dashed var(--line);
+  background: var(--paper-pure);
+}
+
+.archive-empty p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 22px;
+  color: var(--ink-soft);
+  max-width: 420px;
+  margin-inline: auto;
+  line-height: 1.4;
+}
+
+.archive-empty p::before {
+  content: '— ';
+  color: var(--ink-mute);
+}

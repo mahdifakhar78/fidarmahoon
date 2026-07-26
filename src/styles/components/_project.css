@@ -1,0 +1,340 @@
+/* ============================================================
+   FIDARMAHOON · COMPONENTS · PROJECT TILES & ARCHIVE
+   Asymmetric work archive composition
+   ============================================================ */
+
+/* ─── PROJECT TILE (used in archive and selected work) ── */
+
+.project {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+}
+
+.project__image {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-pure);
+  border: var(--line-hair) solid var(--line);
+  margin-block-end: var(--sp-3);
+}
+
+.project__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) brightness(0.95) contrast(1.05);
+  transition: transform 800ms var(--ease-out),
+    filter var(--dur-hover) var(--ease-out);
+}
+
+.project:hover .project__image img {
+  transform: scale(1.02);
+  filter: saturate(0.9) brightness(0.98) contrast(1.05);
+}
+
+.project__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3);
+}
+
+.project__title-fa {
+  font-family: var(--font-fa);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-block-end: var(--sp-1);
+}
+
+.project__title-en {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--ink-soft);
+  line-height: 1.3;
+  margin-block-end: var(--sp-1);
+}
+
+.project__detail {
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.project__arrow {
+  font-size: 14px;
+  color: var(--ink-mute);
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.project:hover .project__arrow {
+  transform: translateX(8px);
+}
+
+[dir='rtl'] .project:hover .project__arrow {
+  transform: translateX(-8px);
+}
+
+/* ─── ASPECT RATIO VARIANTS ──────────────────────────── */
+
+.project__image--persian {
+  aspect-ratio: 1.414 / 1;
+}
+
+.project__image--portrait {
+  aspect-ratio: 1 / 1.414;
+}
+
+.project__image--landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.project__image--square {
+  aspect-ratio: 1 / 1;
+}
+
+.project__image--cinematic {
+  aspect-ratio: 21 / 9;
+}
+
+.project__image--portrait-tall {
+  aspect-ratio: 4 / 5;
+}
+
+/* ─── ARCHIVE LAYOUT PATTERNS ────────────────────────── */
+
+.archive {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-7);
+}
+
+/* Featured (full-bleed, single project) */
+.archive__row--featured .project__image {
+  aspect-ratio: 16 / 9;
+}
+
+/* Asymmetric pair (7-col + offset 4-col) */
+.archive__row--asymmetric {
+  display: grid;
+  grid-template-columns: 7fr 1fr 4fr;
+  gap: var(--sp-3);
+}
+
+.archive__row--asymmetric .project:nth-child(2) {
+  grid-column: 3;
+  padding-block-start: var(--sp-6);
+}
+
+/* Centered half-bleed */
+.archive__row--centered {
+  display: grid;
+  grid-template-columns: 2fr 8fr 2fr;
+  gap: var(--sp-3);
+}
+
+.archive__row--centered .project {
+  grid-column: 2;
+}
+
+/* Three equal */
+.archive__row--three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+}
+
+/* Mirrored asymmetric (4-col offset + 7-col) */
+.archive__row--mirrored {
+  display: grid;
+  grid-template-columns: 4fr 1fr 7fr;
+  gap: var(--sp-3);
+}
+
+.archive__row--mirrored .project:nth-child(1) {
+  padding-block-start: var(--sp-6);
+}
+
+.archive__row--mirrored .project:nth-child(2) {
+  grid-column: 3;
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────── */
+
+@media (max-width: 1279px) {
+  .archive__row--asymmetric,
+  .archive__row--mirrored {
+    grid-template-columns: 1fr 1fr;
+  }
+  .archive__row--asymmetric .project:nth-child(2),
+  .archive__row--mirrored .project:nth-child(2) {
+    grid-column: 2;
+    padding-block-start: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .archive {
+    gap: var(--sp-6);
+  }
+  .archive__row--asymmetric,
+  .archive__row--mirrored,
+  .archive__row--three {
+    grid-template-columns: 1fr;
+    gap: var(--sp-5);
+  }
+  .archive__row--centered {
+    grid-template-columns: 1fr;
+  }
+  .archive__row--centered .project,
+  .archive__row--asymmetric .project,
+  .archive__row--mirrored .project {
+    grid-column: 1;
+    padding-block-start: 0;
+  }
+
+  /* Mobile offset rhythm — slight indent on every other project */
+  .archive .project:nth-child(odd) {
+    padding-inline-start: var(--sp-4);
+  }
+}
+
+/* ─── ARCHIVE FILTER BAR ─────────────────────────────── */
+
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--sp-3);
+  border-bottom: var(--line-hair) solid var(--line);
+  margin-block-end: var(--sp-6);
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.filter-bar__filters {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding-block: var(--sp-1);
+  position: relative;
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+.filter-chip::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 0;
+  height: var(--line-hair);
+  background: var(--ink);
+  transition: width var(--dur-hover) var(--ease-out);
+}
+
+.filter-chip:hover {
+  color: var(--ink);
+}
+
+.filter-chip.is-active {
+  color: var(--ink);
+}
+
+.filter-chip.is-active::after {
+  width: 100%;
+}
+
+.filter-bar__separator {
+  color: var(--ink-whisper);
+  margin-inline: var(--sp-1);
+}
+
+/* ─── SEARCH INPUT ───────────────────────────────────── */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 240px;
+  border-bottom: var(--line-hair) solid var(--ink-whisper);
+  padding-block: var(--sp-1);
+  transition: border-color var(--dur-hover) var(--ease-out);
+}
+
+.search:focus-within {
+  border-bottom-color: var(--ink);
+}
+
+.search__icon {
+  font-size: 14px;
+  color: var(--ink-mute);
+}
+
+.search__input {
+  flex: 1;
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  outline: none;
+  padding-block: var(--sp-1);
+}
+
+.search__input::placeholder {
+  color: var(--ink-whisper);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+@media (max-width: 767px) {
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filter-bar__filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-block: var(--sp-2);
+  }
+  .search {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* ─── PROJECT INDEX NUMBERS ──────────────────────────── */
+
+.project__index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+  font-variant-numeric: tabular-nums;
+  margin-block-end: var(--sp-2);
+}

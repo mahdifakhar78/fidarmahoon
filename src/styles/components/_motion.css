@@ -1,0 +1,118 @@
+/* ============================================================
+   FIDARMAHOON · MOTION · BASE RULES
+   Foundation styles for Lenis + GSAP integration
+   ============================================================ */
+
+/* ─── LENIS REQUIREMENTS ────────────────────────────────
+   Disable native smooth-scroll; Lenis takes over.
+   The .lenis class is added by Lenis to <html>.
+   ──────────────────────────────────────────────────────── */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ─── REVEAL CLASSES ───────────────────────────────────
+   Content is visible by default. The reveal script adds
+   `.reveal-armed` to <html> only once it has successfully
+   loaded — only then do these elements hide themselves to
+   be animated in by GSAP. If the script fails to load for
+   any reason (no bundler, blocked request, etc.), the class
+   never gets added and content simply stays visible.
+   ──────────────────────────────────────────────────────── */
+
+.reveal-armed [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  will-change: opacity, transform;
+}
+
+.reveal-armed [data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(16px);
+  will-change: opacity, transform;
+}
+
+/* ─── PARALLAX ELEMENT ─────────────────────────────────
+   Used on hero images and large feature images
+   ──────────────────────────────────────────────────────── */
+
+[data-parallax] {
+  will-change: transform;
+}
+
+/* ─── REDUCED MOTION RESPECT ───────────────────────────
+   Show all content immediately if user requests
+   ──────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-parallax] {
+    transform: none !important;
+  }
+}
+
+/* ─── HASHTI THRESHOLD ANIMATION ───────────────────────
+   The dark vestibule moment between projects
+   ──────────────────────────────────────────────────────── */
+
+.hashti {
+  position: relative;
+  background: var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hashti__veil {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center bottom;
+}
+
+/* ─── PAGE TRANSITION VEIL ─────────────────────────────
+   Used for entering and leaving a page
+   ──────────────────────────────────────────────────────── */
+
+.page-veil {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  z-index: var(--z-modal);
+  pointer-events: none;
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+
+.page-veil.is-entering {
+  transform: scaleY(1);
+  transform-origin: top;
+}
+
+.page-veil.is-leaving {
+  transform: scaleY(1);
+  transform-origin: bottom;
+}

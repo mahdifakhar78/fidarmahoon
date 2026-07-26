@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work · کارها — FidarMahoon</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/scripts/work.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">پرش به محتوا</a>
+    <header class="nav" role="banner">
+      <div class="nav__inner">
+        <a href="/" class="nav__wordmark" aria-label="FidarMahoon — Home">
+          <span class="nav__wordmark-fa">فیدارماهون</span>
+          <span class="nav__wordmark-divider" aria-hidden="true"></span>
+          <span class="nav__wordmark-en">FidarMahoon</span>
+        </a>
+        <nav class="nav__items" role="navigation" aria-label="Primary">
+          <a href="/products.html" class="nav__link">محصولات</a>
+          <a href="/work.html" class="nav__link is-active">پروژه‌ها</a>
+          <a href="/capabilities.html" class="nav__link">توانمندی‌ها</a>
+          <a href="/about.html" class="nav__link">دربارهٔ ما</a>
+          <a href="/contact.html" class="nav__link">تماس</a>
+        </nav>
+        <div class="nav__actions">
+          <a href="/contact.html" class="cta--bordered">درخواست قیمت</a>
+          <div class="nav__lang">
+            <a href="/" class="nav__lang-link is-active">FA</a>
+            <span class="nav__lang-sep">·</span>
+            <a href="/en/index.html" class="nav__lang-link">EN</a>
+          </div>
+          <button class="nav__theme" data-theme-toggle aria-label="Toggle theme" type="button">
+            <span data-theme-indicator>Dark</span>
+          </button>
+          <button class="nav__menu-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container" style="padding-top: 160px;">
+      <!-- Header -->
+      <div class="iwan" style="margin-bottom: var(--sp-7);">
+        <div>
+          <div class="t-meta" style="margin-bottom: var(--sp-3);">— ARCHIVE</div>
+          <h1 class="t-display-l">آثار منتخب</h1>
+          <p class="t-serif" style="font-size: 22px; color: var(--ink-soft); margin-top: var(--sp-3);">
+            Selected Works — A practice working in retail environments, brand
+            pavilions, and spatial consultancy.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <div class="filter-bar__filters">
+          <button
+            class="filter-chip is-active"
+            data-filter-type="discipline"
+            data-filter="all"
+            type="button"
+          >
+            All
+          </button>
+          <button
+            class="filter-chip"
+            data-filter-type="discipline"
+            data-filter="retail"
+            type="button"
+          >
+            Retail
+          </button>
+          <button
+            class="filter-chip"
+            data-filter-type="discipline"
+            data-filter="pavilion"
+            type="button"
+          >
+            Pavilions
+          </button>
+          <button
+            class="filter-chip"
+            data-filter-type="discipline"
+            data-filter="consulting"
+            type="button"
+          >
+            Consulting
+          </button>
+          <span class="filter-bar__separator">|</span>
+          <button
+            class="filter-chip is-active"
+            data-filter-type="year"
+            data-filter="all"
+            type="button"
+          >
+            All Years
+          </button>
+          <button class="filter-chip" data-filter-type="year" data-filter="2024" type="button">
+            2024
+          </button>
+          <button class="filter-chip" data-filter-type="year" data-filter="2023" type="button">
+            2023
+          </button>
+          <button class="filter-chip" data-filter-type="year" data-filter="2022" type="button">
+            2022
+          </button>
+        </div>
+
+        <div class="search">
+          <span class="search__icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            class="search__input"
+            data-search
+            placeholder="Search material · city · year"
+            aria-label="Search projects"
+          />
+        </div>
+      </div>
+
+      <!-- Archive grid -->
+      <div data-archive class="archive">
+        <!-- Projects rendered here by work.js -->
+      </div>
+
+      <!-- Total count -->
+      <div style="text-align: center; margin-top: var(--sp-7); padding-top: var(--sp-4); border-top: var(--line-hair) solid var(--line);">
+        <p class="t-caption">047 commissions · since 2018</p>
+      </div>
+    </main>
+  </body>
+</html>

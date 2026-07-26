@@ -1,0 +1,11 @@
+/* ============================================================
+   FIDARMAHOON · TYPOGRAPHY (DEVELOPMENT ONLY)
+   ============================================================
+   This file loads fonts from CDN for quick development.
+   For PRODUCTION, REMOVE this import from main.css and use
+   _fonts.css instead, with self-hosted fonts in /public/fonts/
+   ============================================================ */
+
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/estedad-font@v4.0.2/dist/Estedad-FD/Farsi-Digits/Estedad-FD.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500&display=swap');

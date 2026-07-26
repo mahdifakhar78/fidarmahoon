@@ -1,0 +1,150 @@
+/* ============================================================
+   FIDARMAHOON · DESIGN TOKENS
+   Single source of truth for all visual values
+   ============================================================ */
+
+:root {
+  /* ─── COLOR · LIGHT MODE ─────────────────────────────── */
+  --paper: #f5f2ec;
+  --paper-pure: #faf8f3;
+  --ink: #1a1a18;
+  --ink-soft: #3d3b36;
+  --ink-mute: #6e6b65;
+  --ink-whisper: #a8a49d;
+  --ink-accent: #0a0a09;
+  --line: #d9d4cb;
+  --shadow: rgba(26, 26, 24, 0.06);
+
+  /* ─── COLOR · BRASS ACCENT (manufacturing signature) ──
+     Drawn from the brass/travertine material palette used
+     across the actual product line — ties brand color to
+     the workshop's real materials instead of an arbitrary hue. */
+  --accent: #a87c3f;
+  --accent-strong: #8c6530;
+  --accent-soft: #d9b97e;
+  --on-accent: #161513;
+
+  /* ─── TYPOGRAPHY · FAMILIES ──────────────────────────── */
+  --font-fa: 'Estedad', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  --font-en: 'Inter', 'Söhne', system-ui, -apple-system, sans-serif;
+  --font-display: 'PP Editorial New', 'Cormorant Garamond', Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* ─── TYPOGRAPHY · FLUID SCALE ───────────────────────── */
+  --t-display-xl: clamp(56px, 9vw, 144px);
+  --t-display-l: clamp(40px, 6vw, 88px);
+  --t-display-m: clamp(32px, 4.5vw, 60px);
+  --t-heading-l: clamp(24px, 2.5vw, 36px);
+  --t-heading-m: clamp(20px, 2vw, 26px);
+  --t-body-l: 19px;
+  --t-body: 17px;
+  --t-caption: 13px;
+  --t-meta: 11px;
+  --t-numeral: 13px;
+
+  /* ─── SPACING · 8PT BASELINE ─────────────────────────── */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 48px;
+  --sp-6: 80px;
+  --sp-7: 120px;
+  --sp-8: 200px;
+
+  /* ─── GRID ──────────────────────────────────────────── */
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --grid-margin: 80px;
+  --grid-max: 1440px;
+
+  /* ─── MOTION ────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-cinematic: cubic-bezier(0.83, 0, 0.17, 1);
+  --dur-hover: 600ms;
+  --dur-reveal: 1000ms;
+  --dur-transition: 1200ms;
+
+  /* ─── LINE WEIGHTS ──────────────────────────────────── */
+  --line-hair: 0.5px;
+  --line-default: 1px;
+  --line-strong: 2px;
+
+  /* ─── Z-INDEX SCALE ─────────────────────────────────── */
+  --z-base: 1;
+  --z-overlay: 10;
+  --z-nav: 100;
+  --z-menu: 200;
+  --z-modal: 1000;
+}
+
+/* ─── BREAKPOINT-SPECIFIC GRID ─────────────────────────── */
+@media (max-width: 1279px) {
+  :root {
+    --grid-columns: 8;
+    --grid-gutter: 20px;
+    --grid-margin: 48px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --grid-columns: 4;
+    --grid-gutter: 16px;
+    --grid-margin: 24px;
+    --t-body: 16px;
+    --t-body-l: 17px;
+  }
+}
+
+/* ─── DARK MODE ────────────────────────────────────────── */
+[data-theme='dark'] {
+  --paper: #161513;
+  --paper-pure: #1e1c19;
+  --ink: #ede9e0;
+  --ink-soft: #c9c4b9;
+  --ink-mute: #888379;
+  --ink-whisper: #5a554d;
+  --ink-accent: #f5f2ec;
+  --line: #2d2a26;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --accent: #c79a52;
+  --accent-strong: #dbb267;
+  --accent-soft: #5c4727;
+  --on-accent: #161513;
+}
+
+/* Respect system preference if no user choice */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #161513;
+    --paper-pure: #1e1c19;
+    --ink: #ede9e0;
+    --ink-soft: #c9c4b9;
+    --ink-mute: #888379;
+    --ink-whisper: #5a554d;
+    --ink-accent: #f5f2ec;
+    --line: #2d2a26;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --accent: #c79a52;
+    --accent-strong: #dbb267;
+    --accent-soft: #5c4727;
+    --on-accent: #161513;
+  }
+}
+
+/* ─── REDUCED MOTION ──────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-hover: 0ms;
+    --dur-reveal: 0ms;
+    --dur-transition: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}

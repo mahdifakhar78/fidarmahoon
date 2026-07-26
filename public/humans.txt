@@ -1,0 +1,31 @@
+/* TEAM */
+
+  Founder & Creative Director:
+  [Name]
+  Tehran, Iran
+
+  The studio
+  Architects, designers, fabricators
+  A practice of twelve
+
+
+/* THANKS */
+
+  Hélène Binet, for the language of architectural shadow.
+  Vincent Van Duysen, for material restraint.
+  Aesop, for proving that place specificity is luxury.
+
+
+/* SITE */
+
+  Last update: 2024
+  Language: Farsi (primary), English (secondary)
+  Doctype: HTML5
+  Standards: HTML5, CSS3, ECMAScript 2020
+  Components: GSAP, Lenis, Fuse.js, Vite
+
+
+/* CONTACT */
+
+  hello@fidarmahoon.com
+  Tehran, Iran

@@ -1,0 +1,115 @@
+/* ============================================================
+   FIDARMAHOON · COMPONENT · FOOTER
+   Dark inverted panel · large wordmark · 4-column nav
+   ============================================================ */
+
+.footer {
+  background: var(--ink);
+  color: var(--ink-whisper);
+  padding-block: var(--sp-7) var(--sp-5);
+  padding-inline: var(--grid-margin);
+  margin-block-start: var(--sp-7);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-5);
+  margin-block-end: var(--sp-6);
+  max-width: var(--grid-max);
+  margin-inline: auto;
+}
+
+.footer__top {
+  max-width: var(--grid-max);
+  margin-inline: auto;
+}
+
+.footer__column h4 {
+  font-family: var(--font-fa);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--paper);
+  margin-block-end: var(--sp-3);
+}
+
+.footer__column ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  list-style: none;
+  padding: 0;
+}
+
+.footer__column a {
+  font-family: var(--font-fa);
+  font-size: 13px;
+  color: var(--ink-whisper);
+  text-decoration: none;
+  transition: color var(--dur-hover) var(--ease-out);
+  line-height: 1.6;
+}
+
+.footer__column a:hover {
+  color: var(--paper);
+}
+
+.footer__bottom {
+  border-top: var(--line-hair) solid color-mix(in srgb, var(--ink-whisper) 30%, transparent);
+  padding-block-start: var(--sp-3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--grid-max);
+  margin-inline: auto;
+}
+
+.footer__copyright {
+  font-family: var(--font-fa);
+  font-size: 11px;
+  color: var(--ink-whisper);
+}
+
+.footer__wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+}
+
+.footer__wordmark-fa {
+  font-family: var(--font-fa);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--paper);
+}
+
+.footer__wordmark-en {
+  font-family: var(--font-en);
+  font-size: 11px;
+  color: var(--ink-whisper);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+
+@media (max-width: 1279px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-5) var(--sp-4);
+  }
+}
+
+@media (max-width: 767px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-5);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+}

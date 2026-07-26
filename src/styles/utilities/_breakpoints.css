@@ -1,0 +1,259 @@
+/* ============================================================
+   FIDARMAHOON · BREAKPOINTS
+   Centralized responsive refinement across the system
+   ============================================================ */
+
+/* ─── LARGE DESKTOP (≥ 1440px) ──────────────────────────
+   Default behavior · no overrides needed
+   Container max-width: 1440px (defined in tokens)
+   ──────────────────────────────────────────────────────── */
+
+/* ─── STANDARD DESKTOP (1280px – 1439px) ────────────────
+   Slightly tighter margins
+   ──────────────────────────────────────────────────────── */
+@media (max-width: 1439px) and (min-width: 1280px) {
+  :root {
+    --grid-margin: 64px;
+  }
+}
+
+/* ─── SMALL DESKTOP / LARGE TABLET (1024 – 1279px) ──────
+   12 → 8 cols. Hero composition becomes more balanced.
+   ──────────────────────────────────────────────────────── */
+@media (max-width: 1279px) {
+  :root {
+    --grid-columns: 8;
+    --grid-gutter: 20px;
+    --grid-margin: 48px;
+  }
+
+  /* Hero rebalances from 5/7 to 6/6 */
+  .hero {
+    grid-template-columns: 6fr 6fr;
+  }
+
+  /* Footer rebalances from 4 cols to 2x2 */
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-5) var(--sp-4);
+  }
+}
+
+/* ─── TABLET (768 – 1023px) ─────────────────────────────
+   Layouts simplify; some asymmetric pairs become stacked
+   ──────────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  :root {
+    --grid-margin: 40px;
+  }
+
+  /* Disciplines: single column from this breakpoint */
+  .discipline {
+    grid-template-columns: auto 1fr;
+    gap: var(--sp-3);
+    padding-block: var(--sp-5);
+  }
+
+  .discipline__description {
+    grid-column: 1 / -1;
+    margin-block-start: var(--sp-2);
+  }
+
+  .discipline__arrow {
+    grid-column: 1 / -1;
+    margin-block-start: var(--sp-2);
+  }
+
+  /* Section header — title and right caption stack */
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+
+  .section-header__right {
+    text-align: start;
+  }
+}
+
+/* ─── LARGE MOBILE (481 – 767px) ────────────────────────
+   4-column grid · everything stacks
+   ──────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  :root {
+    --grid-columns: 4;
+    --grid-gutter: 16px;
+    --grid-margin: 24px;
+
+    /* Typography compresses slightly */
+    --t-body: 16px;
+    --t-body-l: 17px;
+  }
+
+  /* Sections breathe less on mobile */
+  .section {
+    padding-block: var(--sp-6);
+  }
+
+  .section--breath {
+    padding-block: var(--sp-7);
+  }
+
+  /* Hero becomes vertical */
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    padding-block-start: var(--sp-7);
+    min-height: auto;
+  }
+
+  .hero__image {
+    aspect-ratio: 4 / 5;
+  }
+
+  .hero__scroll-cue {
+    position: static;
+    margin-block-start: var(--sp-5);
+  }
+
+  /* Project case study — narrower 2-col credits */
+  .project-credits__list dt {
+    width: 96px;
+  }
+
+  /* Project cover panel — smaller on mobile */
+  .project-cover__title-panel {
+    bottom: var(--sp-3);
+    inset-inline-start: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    max-width: calc(100% - var(--sp-6));
+  }
+
+  .project-cover__title-fa {
+    font-size: 32px;
+  }
+
+  .project-cover__title-en {
+    font-size: 18px;
+  }
+}
+
+/* ─── STANDARD MOBILE (≤ 480px) ─────────────────────────
+   Most aggressive compression for small phones
+   ──────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  :root {
+    --grid-margin: 20px;
+    --grid-gutter: 12px;
+  }
+
+  /* Tighter type scale */
+  .t-display-xl {
+    font-size: clamp(40px, 11vw, 64px);
+  }
+
+  /* Nav becomes more compact */
+  .nav {
+    padding-block: var(--sp-2);
+  }
+
+  .nav__wordmark-fa {
+    font-size: 20px;
+  }
+
+  .nav__wordmark-en {
+    font-size: 11px;
+  }
+
+  /* Footer columns collapse to single */
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-4);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+
+  /* Project case study — image-only diptychs stack */
+  .image-sequence__diptych {
+    grid-template-columns: 1fr;
+    gap: var(--sp-5);
+  }
+
+  /* Project credits — labels and values stack */
+  .project-credits__list dt {
+    display: block;
+    width: 100%;
+    margin-block-end: var(--sp-1);
+  }
+
+  .project-credits__list dd {
+    display: block;
+    margin-block-end: var(--sp-3);
+  }
+}
+
+/* ─── LANDSCAPE PHONE HANDLING ─────────────────────────
+   Phones rotated to landscape need height-conscious handling
+   ──────────────────────────────────────────────────────── */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero {
+    min-height: 100vh;
+    padding-block-start: var(--sp-5);
+    padding-block-end: var(--sp-3);
+  }
+
+  .project-cover {
+    height: 100vh;
+  }
+}
+
+/* ─── ULTRA-WIDE DISPLAYS (≥ 1920px) ────────────────────
+   Prevent overstretching on very large monitors
+   Content still respects max-width but margins grow
+   ──────────────────────────────────────────────────────── */
+@media (min-width: 1920px) {
+  :root {
+    --grid-margin: 120px;
+  }
+}
+
+/* ─── HIGH DPI (RETINA) ─────────────────────────────────
+   Subtle adjustments for high-density displays
+   ──────────────────────────────────────────────────────── */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Hairlines render as 0.5px which can disappear on Retina.
+     Ensure they're always visible by using 1px on Retina. */
+  /* Note: --line-hair is already 0.5px which Retina handles correctly,
+     but borders that combine multiple lines benefit from this. */
+}
+
+/* ─── PRINT STYLES ──────────────────────────────────────
+   For the rare case someone prints a project page
+   ──────────────────────────────────────────────────────── */
+@media print {
+  .nav,
+  .footer,
+  .page-veil,
+  [data-reveal] {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .project-cover {
+    height: auto;
+    page-break-after: avoid;
+  }
+
+  .project__image,
+  .image-sequence__item {
+    page-break-inside: avoid;
+  }
+}

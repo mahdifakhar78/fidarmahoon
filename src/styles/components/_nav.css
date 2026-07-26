@@ -1,0 +1,289 @@
+/* ============================================================
+   FIDARMAHOON · COMPONENT · NAVIGATION
+   Fixed top, RTL-primary, three-zone layout
+   Zone A: Wordmark
+   Zone B: Nav items (center)
+   Zone C: Actions (CTA + lang + theme + menu toggle)
+   ============================================================ */
+
+.nav {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: var(--z-nav);
+  padding-block: var(--sp-3);
+  padding-inline: var(--grid-margin);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color var(--dur-hover) var(--ease-out),
+    backdrop-filter var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out);
+  border-bottom: var(--line-hair) solid transparent;
+}
+
+.nav.is-scrolled {
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--line);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  max-width: var(--grid-max);
+  margin-inline: auto;
+}
+
+/* ─── WORDMARK ────────────────────────────────────────── */
+
+.nav__wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav__wordmark-fa {
+  font-family: var(--font-fa);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1;
+  direction: rtl;
+  letter-spacing: 0;
+}
+
+.nav__wordmark-divider {
+  display: inline-block;
+  width: var(--line-hair);
+  height: 16px;
+  background: var(--ink-whisper);
+}
+
+.nav__wordmark-en {
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* ─── NAV ITEMS (middle) ─────────────────────────────── */
+
+.nav__items {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  flex: 1;
+  justify-content: center;
+}
+
+.nav__link {
+  position: relative;
+  font-family: var(--font-fa);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding-block: var(--sp-1);
+  transition: color var(--dur-hover) var(--ease-out);
+  white-space: nowrap;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 0;
+  height: var(--line-hair);
+  background: var(--ink);
+  transition: width var(--dur-hover) var(--ease-out);
+}
+
+.nav__link:hover {
+  color: var(--ink);
+}
+
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  width: 100%;
+}
+
+.nav__link.is-active {
+  color: var(--ink);
+}
+
+/* ─── ACTIONS WRAPPER ────────────────────────────────── */
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+}
+
+/* ─── LANGUAGE SWITCHER ──────────────────────────────── */
+
+.nav__lang {
+  display: flex;
+  gap: var(--sp-1);
+  align-items: center;
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.nav__lang-link {
+  color: var(--ink-mute);
+  text-decoration: none;
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+.nav__lang-link.is-active {
+  color: var(--ink);
+}
+
+.nav__lang-link:hover {
+  color: var(--ink);
+}
+
+.nav__lang-sep {
+  color: var(--ink-whisper);
+}
+
+/* ─── THEME TOGGLE ──────────────────────────────────── */
+
+.nav__theme {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  cursor: pointer;
+  color: var(--ink-mute);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-family: var(--font-en);
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+.nav__theme:hover {
+  color: var(--ink);
+}
+
+/* ─── MOBILE MENU TOGGLE ─────────────────────────────── */
+
+.nav__menu-toggle {
+  display: none;
+  width: 24px;
+  height: 16px;
+  position: relative;
+  cursor: pointer;
+}
+
+.nav__menu-toggle span {
+  position: absolute;
+  inset-inline: 0;
+  height: var(--line-hair);
+  background: var(--ink);
+  transition: transform var(--dur-hover) var(--ease-out),
+    opacity var(--dur-hover) var(--ease-out);
+}
+
+.nav__menu-toggle span:nth-child(1) {
+  top: 0;
+}
+.nav__menu-toggle span:nth-child(2) {
+  top: 50%;
+}
+.nav__menu-toggle span:nth-child(3) {
+  bottom: 0;
+}
+
+.nav.is-menu-open .nav__menu-toggle span:nth-child(1) {
+  top: 50%;
+  transform: rotate(45deg);
+}
+.nav.is-menu-open .nav__menu-toggle span:nth-child(2) {
+  opacity: 0;
+}
+.nav.is-menu-open .nav__menu-toggle span:nth-child(3) {
+  bottom: 50%;
+  transform: rotate(-45deg);
+}
+
+/* ─── TABLET / MOBILE COLLAPSE ──────────────────────── */
+
+@media (max-width: 1023px) {
+  .nav__items,
+  .nav__lang,
+  .nav__theme {
+    display: none;
+  }
+
+  .nav__menu-toggle {
+    display: block;
+  }
+
+  /* Mobile menu opens as full-screen overlay */
+  .nav.is-menu-open {
+    background: var(--paper);
+    backdrop-filter: none;
+  }
+
+  .nav.is-menu-open .nav__items {
+    position: fixed;
+    inset: 0;
+    background: var(--paper);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--sp-5);
+    pointer-events: auto;
+    z-index: var(--z-menu);
+  }
+
+  .nav.is-menu-open .nav__items .nav__link {
+    font-size: var(--t-display-m);
+    font-weight: 300;
+  }
+
+  .nav.is-menu-open .nav__lang,
+  .nav.is-menu-open .nav__theme {
+    display: flex;
+    position: fixed;
+    bottom: var(--sp-5);
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-menu);
+  }
+
+  [dir='rtl'] .nav.is-menu-open .nav__lang,
+  [dir='rtl'] .nav.is-menu-open .nav__theme {
+    transform: translateX(50%);
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    padding-block: var(--sp-2);
+  }
+
+  .nav__wordmark-fa {
+    font-size: 18px;
+  }
+
+  .nav__wordmark-en {
+    font-size: 9px;
+  }
+}
